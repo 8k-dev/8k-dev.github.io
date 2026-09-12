@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay on Ko-fi</title>
+  <!--
+    HOW TO USE THIS PAGE
+    --------------------
+    1. Replace YOUR_KOFI_HANDLE below (the part of your Ko-fi URL after ko-fi.com/).
+    2. Host this single file anywhere (Netlify, Vercel, GitHub Pages, or open it directly).
+    3. Share the page link with your customers. They type the amount in euros and
+       tap "Pay with Ko-fi", which opens your Ko-fi tip page with that amount.
+
+    NOTE ON AMOUNTS: Ko-fi does not have a payment API to lock a fixed price.
+    This page opens your Ko-fi tip page with the amount pre-filled via the URL.
+    Ko-fi will show that amount on the page so the customer just confirms and pays.
+  -->
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #0e1524;
+      --panel-2: #141c2f;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #ffffff;
+      --muted: #8e8e93;
+      --accent: #3a86ff;
+      --kofi: #13c3ac;
+      --danger: #ff453a;
+      --ok: #30d158;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #12203a 0%, var(--bg) 55%);
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .logo {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1c2a47, #0e1524);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: -0.3px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; line-height: 1.5; }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .amount-wrap { position: relative; }
+    .amount-wrap .eur {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-size: 20px; font-weight: 800; color: var(--text); pointer-events: none;
+    }
+    input[type="number"], input[type="text"] {
+      width: 100%; height: 54px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 20px; font-weight: 700;
+      padding: 0 14px;
+      outline: none;
+      transition: border-color .15s ease;
+    }
+    .amount-wrap input { padding-left: 44px; font-size: 24px; }
+    input:focus { border-color: var(--accent); }
+    input::placeholder { color: #565b66; font-weight: 500; }
+
+    .row { display: flex; gap: 10px; }
+    .row .field { flex: 1; }
+
+    .total {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; margin: 6px 0 18px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .total .lbl { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .total .val { font-size: 24px; font-weight: 800; }
+
+    .pay-btn {
+      width: 100%; height: 56px;
+      background: linear-gradient(135deg, #13c3ac, #0ea793);
+      border: none; border-radius: 14px;
+      color: #fff; font-size: 16px; font-weight: 800;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .1s ease, box-shadow .15s ease, filter .15s ease;
+      box-shadow: 0 8px 24px rgba(19,195,172,0.25);
+    }
+    .pay-btn:hover { filter: brightness(1.05); }
+    .pay-btn:active { transform: scale(0.99); }
+    .pay-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .pay-btn .kofi-badge {
+      background: #fff; color: #13c3ac;
+      font-size: 11px; font-weight: 900;
+      border-radius: 6px; padding: 2px 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .hint { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+    .hint a { color: var(--accent); text-decoration: none; }
+
+    .msg { display: none; margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+    .msg.err { display: block; background: rgba(255,69,58,0.12); border: 1px solid rgba(255,69,58,0.4); color: var(--danger); }
+    .msg.ok { display: block; background: rgba(48,209,88,0.12); border: 1px solid rgba(48,209,88,0.4); color: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">☕</div>
+    <h1>Checkout</h1>
+    <p class="sub">Enter the amount and pay securely through Ko-fi.</p>
+
+    <div class="field">
+      <label for="amount">Amount</label>
+      <div class="amount-wrap">
+        <span class="eur">€</span>
+        <input type="number" id="amount" inputmode="decimal" min="0.5" step="0.01" placeholder="0.00" autofocus />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="name">Your name (optional)</label>
+        <input type="text" id="name" placeholder="Jane" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="note">Note (optional)</label>
+        <input type="text" id="note" placeholder="Order #123" />
+      </div>
+    </div>
+
+    <div class="total">
+      <span class="lbl">Total to pay</span>
+      <span class="val">€0.00</span>
+    </div>
+
+    <button class="pay-btn" id="payBtn">
+      <span class="kofi-badge">Ko-fi</span>
+      Pay now
+    </button>
+
+    <div class="hint">Payments are handled securely by Ko-fi. No card details are stored here.</div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    // ---- EDIT THIS: your Ko-fi handle (e.g. "supersell" for ko-fi.com/supersell) ----
+    var KOFI_HANDLE = 'YOUR_KOFI_HANDLE';
+    var CURRENCY = 'EUR';
+
+    var amountEl = document.getElementById('amount');
+    var nameEl = document.getElementById('name');
+    var noteEl = document.getElementById('note');
+    var totalEl = document.querySelector('.total .val');
+    var payBtn = document.getElementById('payBtn');
+    var msgEl = document.getElementById('msg');
+
+    function formatEUR(v) {
+      return v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+    }
+
+    function updateTotal() {
+      var v = parseFloat(amountEl.value);
+      if (!isNaN(v) && v >= 0) totalEl.textContent = formatEUR(v);
+      else totalEl.textContent = formatEUR(0);
+    }
+    amountEl.addEventListener('input', updateTotal);
+
+    payBtn.addEventListener('click', function () {
+      var amount = parseFloat(amountEl.value);
+      msgEl.className = 'msg';
+      msgEl.textContent = '';
+
+      if (KOFI_HANDLE === 'YOUR_KOFI_HANDLE') {
+        msgEl.classList.add('err');
+        msgEl.textContent = 'Setup needed: replace YOUR_KOFI_HANDLE in this file with your Ko-fi username.';
+        return;
+      }
+      if (isNaN(amount) || amount < 0.5) {
+        msgEl.classList.add('err');
+        msgEl.textContent = 'Please enter a valid amount (minimum €0.50).';
+        return;
+      }
+
+      // Open Ko-fi tip page with the amount pre-filled.
+      var url = 'https://ko-fi.com/' + encodeURIComponent(KOFI_HANDLE) +
+                '/?amount=' + amount.toFixed(2) + '&currency=' + CURRENCY;
+
+      var name = (nameEl.value || '').trim();
+      var note = (noteEl.value || '').trim();
+      if (note) url += '&message=' + encodeURIComponent(note);
+
+      payBtn.disabled = true;
+      window.open(url, '_blank');
+      setTimeout(function () { payBtn.disabled = false; }, 1200);
+    });
+  </script>
+</body>
+</html>
