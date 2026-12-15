@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Page background -->
+  <rect width="210" height="297" fill="#ffffff"/>
+
+  <!-- ===================== HEADER ===================== -->
+  <rect x="0" y="0" width="210" height="110" fill="url(#brand)"/>
+
+  <!-- logo -->
+  <g transform="translate(91,16)">
+    <rect x="0" y="0" width="28" height="28" rx="6" fill="#ffffff"/>
+    <rect x="3.6" y="12" width="20.8" height="3.4" rx="1.7" fill="#16a34a"/>
+    <g fill="#0f172a">
+      <rect x="5" y="7" width="1.7" height="3.8"/>
+      <rect x="8.4" y="7" width="1.1" height="3.8"/>
+      <rect x="11" y="7" width="2" height="3.8"/>
+      <rect x="14.6" y="7" width="1.1" height="3.8"/>
+      <rect x="17.2" y="7" width="1.9" height="3.8"/>
+      <rect x="20.8" y="7" width="1.1" height="3.8"/>
+      <rect x="23.4" y="7" width="1.7" height="3.8"/>
+      <rect x="5" y="17.6" width="2.3" height="3.9"/>
+      <rect x="9" y="17.6" width="1.1" height="3.9"/>
+      <rect x="11.6" y="17.6" width="1.9" height="3.9"/>
+      <rect x="15.2" y="17.6" width="1.2" height="3.9"/>
+      <rect x="18" y="17.6" width="2.1" height="3.9"/>
+      <rect x="21.7" y="17.6" width="1.1" height="3.9"/>
+      <rect x="24.3" y="17.6" width="1.7" height="3.9"/>
+    </g>
+  </g>
+
+  <text x="105" y="62" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="22">SupersellScanner</text>
+  <text x="105" y="76" text-anchor="middle" fill="#4ade80" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="4">SCAN · STOCK · SELL</text>
+  <text x="105" y="96" text-anchor="middle" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="11">
+    Your whole shop in your pocket.
+  </text>
+
+  <!-- ===================== WHAT IT DOES ===================== -->
+  <text x="105" y="140" text-anchor="middle" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="16">What it does</text>
+  <line x1="82" y1="147" x2="128" y2="147" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+
+  <g transform="translate(40,164)">
+    <circle cx="6" cy="5" r="5" fill="#dbeafe"/>
+    <text x="2" y="7.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#1d4ed8" font-weight="bold">1</text>
+    <text x="18" y="5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Scan</text>
+    <text x="18" y="17" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">Any barcode — EAN, UPC, QR,</text>
+    <text x="18" y="28" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">Code 128 &amp; more. Instant beep.</text>
+  </g>
+
+  <g transform="translate(40,206)">
+    <circle cx="6" cy="5" r="5" fill="#dcfce7"/>
+    <text x="2" y="7.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#16a34a" font-weight="bold">2</text>
+    <text x="18" y="5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Stock</text>
+    <text x="18" y="17" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">Name, price, quantity — saved to</text>
+    <text x="18" y="28" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">the cloud. Live, even offline.</text>
+  </g>
+
+  <g transform="translate(40,248)">
+    <circle cx="6" cy="5" r="5" fill="#fef3c7"/>
+    <text x="2" y="7.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#b45309" font-weight="bold">3</text>
+    <text x="18" y="5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Sell</text>
+    <text x="18" y="17" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">Scan into the cart, checkout, stock</text>
+    <text x="18" y="28" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">deducts itself. POS till &amp; receipts.</text>
+  </g>
+
+  <!-- ===================== FOOTER ===================== -->
+  <rect x="0" y="283" width="210" height="14" fill="url(#brand)"/>
+  <text x="105" y="292" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="2">SUPERSELLSCANNER</text>
+</svg>

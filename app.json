@@ -1,16 +1,18 @@
 {
   "expo": {
-    "name": "SupersellScanner",
-    "slug": "SupersellScanner",
+    "name": "ScanPluse",
+    "slug": "ScanPluse",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "scanpluse",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#05070D",
     "newArchEnabled": false,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#05070D"
     },
     "ios": {
       "supportsTablet": true,
@@ -22,7 +24,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#05070D"
       },
       "edgeToEdgeEnabled": false,
       "package": "apk.a"
@@ -55,3 +57,4 @@
     ]
   }
 }
+

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupersellScanner — Barcode Inventory & POS for Small Business</title>
+  <meta name="description" content="Scan barcodes, manage inventory, run sales. SupersellScanner turns your phone into a powerful stockroom and point-of-sale system for shop owners." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #090d16;
+      --card: #111a2c;
+      --accent: #3a86ff;
+      --accent2: #10b981;
+      --text: #ffffff;
+      --muted: #8e8e93;
+      --danger: #ff453a;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 16px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s, filter 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+
+    /* Header */
+    header { padding: 32px 0; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; background: rgba(9,13,22,0.8); backdrop-filter: blur(8px); z-index: 50; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 900; font-size: 22px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+    .logo .mark { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 100px 0 80px; text-align: center; }
+    .hero h1 { font-size: clamp(32px, 6vw, 56px); font-weight: 900; line-height: 1.15; margin-bottom: 20px; letter-spacing: -1px; }
+    .hero .accent { color: var(--accent); }
+    .hero p { font-size: clamp(16px, 2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 32px; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .stat .num { font-size: 28px; font-weight: 900; color: var(--accent); display: block; }
+    .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Features */
+    section { padding: 72px 0; }
+    .section-title { font-size: 30px; font-weight: 900; text-align: center; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 48px; font-size: 16px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .feature { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; }
+    .feature .icon { font-size: 28px; margin-bottom: 14px; display: inline-block; }
+    .feature h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .feature p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* How it works */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center; }
+    .step .number { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #000; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .step h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: var(--muted); }
+
+    /* Pricing */
+    .pricing { background: rgba(255,255,255,0.03); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .plan { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; padding: 32px 24px; text-align: center; position: relative; }
+    .plan.popular { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .plan.popular::before { content: "Most popular"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #000; font-size: 11px; font-weight: 900; padding: 2px 12px; border-radius: 20px; letter-spacing: 0.5px; }
+    .plan-name { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .plan-price { font-size: 34px; font-weight: 900; margin-bottom: 6px; }
+    .plan-price span { font-size: 16px; color: var(--muted); }
+    .plan-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+    .plan-features { list-style: none; margin-bottom: 24px; text-align: left; }
+    .plan-features li { font-size: 14px; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .plan-features li .check { color: var(--accent2); font-weight: 900; }
+    .plan-features li .cross { color: var(--muted); }
+
+    /* CTA */
+    .cta { text-align: center; padding: 96px 0; background: linear-gradient(180deg, rgba(58,134,255,0.08) 0%, transparent 100%); }
+    .cta h2 { font-size: 30px; font-weight: 900; margin-bottom: 16px; letter-spacing: -0.5px; }
+    .cta p { color: var(--muted); margin-bottom: 28px; font-size: 17px; }
+
+    /* Footer */
+    footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 40px 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+    .download-badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .download-badge img { height: 40px; border-radius: 6px; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="mark">⚡</span>ScanPulse</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn-primary" style="padding:8px 16px; font-size:14px;">Get the app</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Scan barcodes.<br><span class="accent">Run your whole shop.</span></h1>
+    <p>SupersellScanner turns your phone into a barcode inventory scanner, stockroom manager, and point-of-sale system — perfect for small businesses, resellers, and shop owners who need to track stock on the go.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#pricing">Get started — free</a>
+      <a class="btn btn-secondary" href="#features">See features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">10+</span><span class="lbl">free items to start</span></div>
+      <div class="stat"><span class="num">∞</span><span class="lbl">unlock unlimited with Pro</span></div>
+      <div class="stat"><span class="num">€20</span><span class="lbl">lifetime Pro upgrade</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features-section">
+  <div class="container">
+    <div class="section-title">Everything your stockroom needs</div>
+    <div class="section-sub">Scan, track, sell, and get paid — all from one app.</div>
+    <div class="features">
+      <div class="feature">
+        <span class="icon">📷</span>
+        <h3>Barcode Scanner</h3>
+        <p>Scan QR, EAN, UPC, Code 128 and more. Add items to inventory in seconds with the built-in camera scanner.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📦</span>
+        <h3>Inventory Manager</h3>
+        <p>Track quantities, prices, and values across your entire stockroom. Get low-stock alerts so you never run out.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">💵</span>
+        <h3>Point of Sale</h3>
+        <p>Ring up sales, build carts, and print-style receipts. Share receipts on WhatsApp with one tap.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">☁️</span>
+        <h3>Cloud Sync</h3>
+        <p>Sign in to back up your inventory to the cloud and keep it safe across devices.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🤖</span>
+        <h3>AI Assistant</h3>
+        <p>Ask about your stock, prices, or sales with the built-in Grok assistant — like having an analyst in your pocket.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">💳</span>
+        <h3>Card Payments</h3>
+        <p>Accept card payments through hosted checkout links, or send manual payment pages to customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-title">How it works</div>
+    <div class="section-sub">From first scan to checkout in three steps.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="number">1</div>
+        <h3>Scan</h3>
+        <p>Point the camera at any barcode to add or find a product instantly.</p>
+      </div>
+      <div class="step">
+        <div class="number">2</div>
+        <h3>Manage</h3>
+        <p>Set prices, track stock levels, and get low-stock alerts.</p>
+      </div>
+      <div class="step">
+        <div class="number">3</div>
+        <h3>Sell</h3>
+        <p>Ring up sales in the POS tab and share receipts with customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="section-title">Simple, honest pricing</div>
+    <div class="section-sub">Start free. Upgrade when you're ready.</div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0<span>/forever</span></div>
+        <div class="plan-desc">Scan and manage up to 10 items in your inventory.</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Barcode scanner</li>
+          <li><span class="check">✓</span> Up to 10 inventory items</li>
+          <li><span class="check">✓</span> Point of sale</li>
+          <li><span class="cross">✗</span> Cloud sync</li>
+          <li><span class="cross">✗</span> Item photos</li>
+          <li><span class="cross">✗</span> Low-stock alerts</li>
+          <li><span class="cross">✗</span> Manual barcode entry</li>
+        </ul>
+        <a class="btn btn-secondary" style="width:100%;" href="#">Start free</a>
+      </div>
+      <div class="plan popular">
+        <div class="plan-name">Pro — Lifetime</div>
+        <div class="plan-price">€20<span>/one time</span></div>
+        <div class="plan-desc">Unlimited items, photos, low-stock alerts, manual entry, and cloud sync.</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Everything in Free</li>
+          <li><span class="check">✓</span> Unlimited inventory items</li>
+          <li><span class="check">✓</span> Cloud sync & backup</li>
+          <li><span class="check">✓</span> Item photos</li>
+          <li><span class="check">✓</span> Low-stock alerts</li>
+          <li><span class="check">✓</span> Manual barcode entry</li>
+          <li><span class="check">✓</span> No ads</li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;" href="#">Upgrade to Pro</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Pro — Monthly</div>
+        <div class="plan-price">€3<span>/month</span></div>
+        <div class="plan-desc">All Pro features on a flexible monthly subscription.</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Everything in Lifetime</li>
+          <li><span class="check">✓</span> Cancel anytime</li>
+        </ul>
+        <a class="btn btn-secondary" style="width:100%;" href="#">Subscribe monthly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Ready to scan your first barcode?</h2>
+    <p>Join shop owners using SupersellScanner to run their inventory and sales.</p>
+    <a class="btn btn-primary" href="#pricing">Get the app — starts free</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    SupersellScanner · Built for small business. <br>
+    <a href="#" style="color:var(--accent);">Privacy</a> · <a href="#" style="color:var(--accent);">Terms</a> · <a href="#" style="color:var(--accent);">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>

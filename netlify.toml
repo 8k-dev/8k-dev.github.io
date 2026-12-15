@@ -1,0 +1,80 @@
+# Netlify configuration for the Expo web build / PWA.
+#
+# The Expo web export is a static SPA in `dist/`. Netlify gives you HTTPS,
+# atomic deploys and instant rollbacks without running a container.
+#
+# If you prefer Docker, see launch/docker/Dockerfile.
+
+[build]
+  # Build only the Expo web/PWA export. The Android APK is intentionally NOT
+  # published here: it is a ~96 MB binary and every download costs bandwidth
+  # (20 Netlify credits per GB), which burns the monthly credit balance fast.
+  # Host the APK elsewhere (Drive, GitHub Releases, the Pi) and point the
+  # landing page at it via APK_URL in public/landing.html.
+  command = "npm run build:web"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Expo inlines EXPO_PUBLIC_* at build time. Set the real values in
+  # Netlify β†’ Site configuration β†’ Environment variables (never here).
+  EXPO_NO_TELEMETRY = "1"
+
+# SPA fallback. Real files (including /sw.js and /_expo/*) are served first.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    # Report-only on purpose. Expo/RN Web and the barcode WASM bundle can need
+    # eval/wasm allowances; watch the console, tighten, then enforce.
+    Content-Security-Policy-Report-Only = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.sentry.io https://*.ingest.sentry.io; form-action 'self'"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/_expo/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# --- SEO files -------------------------------------------------------------
+# Kept short-cached so corrections to the marketing copy go live quickly.
+[[headers]]
+  for = "/landing.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "application/xml; charset=utf-8"
+

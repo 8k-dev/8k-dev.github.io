@@ -30,7 +30,11 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
+# local env files — never commit real values
+.env
+.env.*
+!.env.example
+!.env.*.example
 .env*.local
 
 # typescript
@@ -43,3 +47,16 @@ yarn-error.*
 # local backups & scratch files
 SaveIemsToCloud.js
 App - *.js
+
+# Local Netlify folder
+.netlify
+
+# Android builds — 96 MB each, keep them out of git (host on Releases / Drive)
+*.apk
+/apk/
+
+# IDE / editor
+.idea/
+
+# Supabase CLI scratch (contains local link state)
+supabase/.temp/

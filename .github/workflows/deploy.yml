@@ -1,0 +1,71 @@
+# Build the Expo web/PWA export and publish it to GitHub Pages.
+#
+# The repository root is the source tree. Pages serves only the build output
+# (dist/), uploaded as a Pages artifact by this workflow. Push to main and the
+# site at https://8k-dev.github.io/ is rebuilt and redeployed automatically.
+#
+# Free for public repositories; no build credits involved.
+
+name: Deploy web app to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          CI: "1"
+
+      - name: Build web export
+        run: npx expo export -p web
+        env:
+          CI: "1"
+          EXPO_NO_TELEMETRY: "1"
+
+      # .nojekyll stops GitHub Pages from running Jekyll over the output.
+      - name: Add .nojekyll
+        run: touch dist/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

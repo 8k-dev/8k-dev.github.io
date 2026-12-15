@@ -1,0 +1,27 @@
+# Keep the Docker build context small and free of secrets.
+node_modules
+.git
+.gitignore
+.expo
+dist
+web-build
+android
+ios
+*.apk
+*.aab
+*.log
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.env
+.env.*
+!.env.production.example
+App - *.js
+SaveIemsToCloud.js
+SupersellScanner-*.apk
+pi
+poster
+kofi-checkout
