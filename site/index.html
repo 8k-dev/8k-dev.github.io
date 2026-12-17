@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, shrink-to-fit=no" />
+    <title>ScanPluse β€” Barcode Scanner, Inventory &amp; POS for Small Shops</title>
+    <meta name="description" content="Scan barcodes with your phone, track stock levels and check out customers. ScanPluse is a free inventory and point-of-sale app for small shops and resellers." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://supersellscanner.netlify.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ScanPluse" />
+    <meta property="og:url" content="https://supersellscanner.netlify.app/" />
+    <meta property="og:title" content="ScanPluse β€” Barcode Scanner, Inventory &amp; POS for Small Shops" />
+    <meta property="og:description" content="Scan a barcode, add a price, sell it. Stock counts update themselves. Free for up to 10 items." />
+    <meta property="og:image" content="https://supersellscanner.netlify.app/logo512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ScanPluse β€” Barcode Scanner, Inventory &amp; POS" />
+    <meta name="twitter:description" content="Scan barcodes with your phone, track stock and check out customers." />
+    <meta name="twitter:image" content="https://supersellscanner.netlify.app/logo512.png" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ScanPluse",
+      "alternateName": "SupersellScanner",
+      "url": "https://supersellscanner.netlify.app/",
+      "image": "https://supersellscanner.netlify.app/logo512.png",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS, Web",
+      "description": "ScanPluse turns a phone into a barcode scanner, inventory tracker and point of sale for small shops, market stalls and resellers.",
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR" },
+        { "@type": "Offer", "name": "Pro Lifetime", "price": "20", "priceCurrency": "EUR" }
+      ]
+    }
+    </script>
+    <!-- PWA manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ScanPluse" />
+    <!-- Access gate: only allow the app in installed PWA (standalone) mode.
+         Android browser users are sent to the landing page to download the APK.
+         Other browser users are sent to the landing page to install the PWA. -->
+    <script>
+      (function () {
+        var isStandalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches ||
+          window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+          window.navigator.standalone === true;
+        var isLocal =
+          location.hostname === 'localhost' ||
+          location.hostname === '127.0.0.1' ||
+          location.hostname === '[::1]';
+        var isAndroid = /Android/i.test(navigator.userAgent || '');
+        var allowBypass = new URLSearchParams(location.search).get('browser') === '1';
+        // Web app is PWA-only. On Android, send users to the install page
+        // (PWA install; the APK is no longer deployed with the site).
+        // Use ?browser=1 to skip this and use the app in the browser.
+        if ((!isStandalone || isAndroid) && !isLocal && !allowBypass) {
+          var target = '/landing.html' + (isAndroid ? '?platform=android' : '');
+          window.location.replace(target);
+        }
+      })();
+    </script>
+    <!-- Service worker registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then(function (registration) {
+              console.log('Service Worker registered with scope:', registration.scope);
+            })
+            .catch(function (error) {
+              console.error('Service Worker registration failed:', error);
+            });
+        });
+      }
+    </script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Prevent pinch/double-tap zoom in PWA */
+      html, body {
+        touch-action: manipulation;
+        -ms-touch-action: manipulation;
+        overscroll-behavior: none;
+      }
+      input, textarea, select {
+        font-size: 16px !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/index-08f9fe82abfebfb85dded487529b100d.js" defer></script>
+</body>
+</html>

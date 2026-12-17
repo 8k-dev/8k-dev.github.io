@@ -1,5 +1,5 @@
-const CACHE_NAME = 'scanpluse-v3';
-const CORE_ASSETS = ['/', '/index.html', '/landing.html', '/manifest.json', '/logo192.png', '/logo512.png', '/logo512-maskable.png', '/apple-touch-icon.png', '/favicon.ico', '/favicon.png'];
+const CACHE_NAME = 'supersellscanner-v1';
+const CORE_ASSETS = ['/', '/index.html', '/manifest.json', '/logo192.png', '/logo512.png', '/favicon.ico'];
 
 self.addEventListener('install', function (event) {
   self.skipWaiting();
@@ -31,8 +31,6 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(event.request.url);
   // Never cache cross-origin API calls (e.g. Supabase)
   if (url.origin !== self.location.origin) return;
-  // Never cache the Android APK download (large binary).
-  if (url.pathname.endsWith('.apk')) return;
 
   if (event.request.mode === 'navigate') {
     // Network-first for navigation, fall back to cached shell when offline
@@ -68,47 +66,3 @@ self.addEventListener('fetch', function (event) {
     })
   );
 });
-
-// ---- Web push (PWA notifications on the phone) ----
-self.addEventListener('push', function (event) {
-  var data = {};
-  try {
-    data = event.data ? event.data.json() : {};
-  } catch (e) {
-    data = { body: event.data ? event.data.text() : '' };
-  }
-
-  var title = data.title || 'ScanPluse';
-  var options = {
-    body: data.body || 'You have a new ScanPluse alert.',
-    icon: '/logo192.png',
-    badge: '/logo192.png',
-    tag: data.tag || 'scanpluse-alert',
-    renotify: true,
-    data: { url: data.url || '/' },
-  };
-
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
-self.addEventListener('notificationclick', function (event) {
-  event.notification.close();
-  var target = (event.notification.data && event.notification.data.url) || '/';
-
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-      for (var i = 0; i < list.length; i++) {
-        var client = list[i];
-        if ('focus' in client) {
-          if ('navigate' in client && target) {
-            client.navigate(target).catch(function () {});
-          }
-          return client.focus();
-        }
-      }
-      if (self.clients.openWindow) return self.clients.openWindow(target);
-    })
-  );
-});
-
-

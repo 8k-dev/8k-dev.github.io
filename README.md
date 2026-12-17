@@ -4,16 +4,17 @@ A barcode scanning, inventory management, and point-of-sale (POS) app built with
 
 ## Live site and deployment
 
-- **Live app:** https://8k-dev.github.io/ — the PWA gate sends normal browser
-  visitors to the landing page; open https://8k-dev.github.io/?browser=1 to use
-  the app in a browser tab without installing.
+- **Live app:** https://8k-dev.github.io/ (the site currently served at
+  https://supersellscanner.netlify.app/). The PWA gate sends normal browser
+  visitors to the landing page; open https://8k-dev.github.io/?browser=1 to
+  use the app in a browser tab without installing.
 - **Landing page:** https://8k-dev.github.io/landing.html
 
-Deploys are automatic: every push to `main` runs
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which installs
-dependencies (`npm ci`), builds the static export (`npx expo export -p web`),
-and publishes `dist/` to GitHub Pages. Nothing is deployed from the working
-tree, and no Netlify credits are used.
+The published site is the prebuilt static export checked in under
+[`site/`](site/) — an exact copy of the Netlify production build. Every push
+to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
+which uploads `site/` to GitHub Pages. Nothing is built from source and
+nothing is deployed to Netlify, so no Netlify credits are used.
 
 To deploy manually from this machine instead (for example to a Netlify draft),
 run `npx expo export -p web` and upload `dist/`.

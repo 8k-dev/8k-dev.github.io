@@ -1,4 +1,4 @@
-# robots.txt for https://8k-dev.github.io
+# robots.txt for https://supersellscanner.netlify.app
 # Marketing page: /landing.html  (the installable app itself lives at /)
 
 User-agent: *
@@ -6,4 +6,4 @@ Allow: /
 Disallow: /api/
 Disallow: /.netlify/
 
-Sitemap: https://8k-dev.github.io/sitemap.xml
+Sitemap: https://supersellscanner.netlify.app/sitemap.xml
