@@ -1,7 +1,11 @@
 {
+  "id": "/",
   "short_name": "ScanPluse",
-  "name": "ScanPluse",
+  "name": "ScanPluse - Barcode Scanner & Inventory",
   "description": "ScanPluse - barcode scanner for tracking items, inventory and quick checkout",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "shopping"],
   "icons": [
     {
       "src": "favicon.ico",
@@ -30,6 +34,7 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "theme_color": "#05070f",
   "background_color": "#05070f"
