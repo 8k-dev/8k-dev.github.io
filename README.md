@@ -34,17 +34,17 @@ run `npx expo export -p web` and upload `dist/`.
 
 ## Features
 
-- π“· **Smart Barcode Scanner** β€” supports QR, EAN-13, EAN-8, UPC-A, UPC-E, Code 39/93/128, Codabar, ITF-14, PDF417, Aztec and Data Matrix, with a centered scan frame and confirmation beep.
-- β΅ **Scan to Stock** β€” scanning a barcode opens a quick form to name the item, set a price and quantity, then saves it straight to the cloud.
-- π›’ **Sell Mode** β€” scan items into a live cart, adjust quantities, checkout, and the stock count is deducted automatically.
-- π“¦ **Inventory Dashboard (Vault)** β€” total units, total value, top item, search by name or barcode, quantity/price filters, and low-stock alerts.
-- π”€ **FIFO / LIFO ordering** β€” toggle how your inventory is arranged.
-- π“΄ **Offline mode** β€” inventory is cached locally, so you can still browse your stock without a connection.
-- π•¦ **Sync log** β€” the Vault shows your last sync time plus a log of recent syncs (item & unit counts), so you always know how fresh your data is.
-- π–¨οΈ **POS Register** β€” local point-of-sale view with products, sales history and printed-style receipts.
-- π’¬ **WhatsApp receipts** β€” the POS register can send the printed-style receipt to a customer over WhatsApp with one tap.
-- π“© **Crash & usage reports** β€” anonymous errors plus a daily usage digest are emailed to you automatically via a Supabase Edge Function.
-- π” **Accounts** β€” email/password sign up & sign in managed by Supabase Auth.
+- π“· **Smart Barcode Scanner** — supports QR, EAN-13, EAN-8, UPC-A, UPC-E, Code 39/93/128, Codabar, ITF-14, PDF417, Aztec and Data Matrix, with a centered scan frame and confirmation beep.
+- β΅ **Scan to Stock** — scanning a barcode opens a quick form to name the item, set a price and quantity, then saves it straight to the cloud.
+- π›’ **Sell Mode** — scan items into a live cart, adjust quantities, checkout, and the stock count is deducted automatically.
+- π“¦ **Inventory Dashboard (Vault)** — total units, total value, top item, search by name or barcode, quantity/price filters, and low-stock alerts.
+- π”€ **FIFO / LIFO ordering** — toggle how your inventory is arranged.
+- π“΄ **Offline mode** — inventory is cached locally, so you can still browse your stock without a connection.
+- π•¦ **Sync log** — the Vault shows your last sync time plus a log of recent syncs (item & unit counts), so you always know how fresh your data is.
+- π–¨οΈ **POS Register** — local point-of-sale view with products, sales history and printed-style receipts.
+- π’¬ **WhatsApp receipts** — the POS register can send the printed-style receipt to a customer over WhatsApp with one tap.
+- π“© **Crash & usage reports** — anonymous errors plus a daily usage digest are emailed to you automatically via a Supabase Edge Function.
+- π” **Accounts** — email/password sign up & sign in managed by Supabase Auth.
 
 ## Pro tier (in-app upgrade)
 
@@ -55,17 +55,17 @@ run `npx expo export -p web` and upload `dist/`.
 ## Tech stack
 
 - [Expo](https://expo.dev) / React Native
-- [Supabase](https://supabase.com) β€” Auth, database, and Edge Functions for payment verification
-- @react-native-async-storage/async-storage β€” local caching & settings
+- [Supabase](https://supabase.com) — Auth, database, and Edge Functions for payment verification
+- @react-native-async-storage/async-storage — local caching & settings
 - expo-camera, expo-audio, expo-blur
-- react-native-animatable β€” UI animations
+- react-native-animatable — UI animations
 
 ## Getting started
 
 ### 1. Prerequisites
 
 - [Node.js](https://nodejs.org) (v18 or newer) with **npm**
-- The **Expo Go** app on your phone ([Android](https://play.google.com/store/apps/details?id=host.exp.exponent) / [iOS](https://apps.apple.com/app/expo-go/id982107779)) β€” or an Android/iOS emulator
+- The **Expo Go** app on your phone ([Android](https://play.google.com/store/apps/details?id=host.exp.exponent) / [iOS](https://apps.apple.com/app/expo-go/id982107779)) — or an Android/iOS emulator
 - A [Supabase](https://supabase.com) project (free tier is fine)
 
 ### 2. Install dependencies
@@ -98,13 +98,13 @@ After `npm start`, scan the QR code shown in the terminal with the **Expo Go** a
 
 ### 5. Test the app
 
-1. **Create an account** β€” open the app and tap *Make one!!!!* to sign up with an email and password (or sign in if you already have one).
-2. **Scan a barcode** β€” point the camera at any product barcode inside the blue scan frame. A beep confirms the scan.
-3. **Add an item to stock** β€” in the form that appears, enter a product name, price and quantity, then tap **Save Stock**. It now appears in the **Vault**.
-4. **Check the dashboard** β€” open the **Vault** tab to see total units, total value, your top item, and use search / filters / the FIFO switch.
-5. **Sell an item** β€” open the **Sell** tab and scan the same barcode. It joins the cart; tap **Checkout** to deduct the stock.
-6. **Refresh** β€” pull down on the Vault list to re-sync from Supabase. Turn off your connection to see offline (cached) mode.
-7. **Try the POS** β€” switch to the POS register tab, add products, and complete a sale to see the receipt flow.
+1. **Create an account** — open the app and tap *Make one!!!!* to sign up with an email and password (or sign in if you already have one).
+2. **Scan a barcode** — point the camera at any product barcode inside the blue scan frame. A beep confirms the scan.
+3. **Add an item to stock** — in the form that appears, enter a product name, price and quantity, then tap **Save Stock**. It now appears in the **Vault**.
+4. **Check the dashboard** — open the **Vault** tab to see total units, total value, your top item, and use search / filters / the FIFO switch.
+5. **Sell an item** — open the **Sell** tab and scan the same barcode. It joins the cart; tap **Checkout** to deduct the stock.
+6. **Refresh** — pull down on the Vault list to re-sync from Supabase. Turn off your connection to see offline (cached) mode.
+7. **Try the POS** — switch to the POS register tab, add products, and complete a sale to see the receipt flow.
 
 > The free plan allows 10 items. Upgrade to Pro (via the in-app payment modal) to unlock unlimited items, low-stock alerts, and manual barcode entry.
 
@@ -120,15 +120,15 @@ assets/               # icons, splash, scan beep sound
 
 ## About payments
 
-The `supabase/functions/payment-page` and `verify-payment` Edge Functions use Supabase environment variables (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) β€” no secrets are stored in this repository.
+The `supabase/functions/payment-page` and `verify-payment` Edge Functions use Supabase environment variables (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) — no secrets are stored in this repository.
 
-Flow: the app opens the hosted payment page (`payment-page`), which creates a pending order. The buyer pays via the merchant's payout link and taps **I've paid**. The order becomes `awaiting_approval` β€” **this never unlocks the app on its own** β€” and the merchant receives an email with **Approve** and **Reject** links. The buyer's app polls via the `ScanPluse://payment?payment=pending` deep link but stays locked until the merchant confirms.
+Flow: the app opens the hosted payment page (`payment-page`), which creates a pending order. The buyer pays via the merchant's payout link and taps **I've paid**. The order becomes `awaiting_approval` — **this never unlocks the app on its own** — and the merchant receives an email with **Approve** and **Reject** links. The buyer's app polls via the `ScanPluse://payment?payment=pending` deep link but stays locked until the merchant confirms.
 
-Clicking **Approve** (after you've confirmed the money arrived) runs `approve-payment`, activates the subscription server-side, and the buyer's app unlocks. You then get a confirmation email containing a one-time **π« Revoke access** link β€” use it to cut the buyer off instantly if the payment never actually shows up.
+Clicking **Approve** (after you've confirmed the money arrived) runs `approve-payment`, activates the subscription server-side, and the buyer's app unlocks. You then get a confirmation email containing a one-time **π« Revoke access** link — use it to cut the buyer off instantly if the payment never actually shows up.
 
 Clicking **Reject** keeps the app locked.
 
-> All activation goes through your approval. The old auto-activate `verify-payment?status=completed` path is disabled β€” a buyer can never self-unlock by requesting, only by your explicit approval.
+> All activation goes through your approval. The old auto-activate `verify-payment?status=completed` path is disabled — a buyer can never self-unlock by requesting, only by your explicit approval.
 
 ### Setup
 
@@ -139,7 +139,7 @@ Clicking **Reject** keeps the app locked.
    supabase functions deploy approve-payment
    supabase db push
    ```
-2. Set the merchant's real payout link on the `payment-page` function β€” this is where "Pay now" sends the buyer:
+2. Set the merchant's real payout link on the `payment-page` function — this is where "Pay now" sends the buyer:
    ```sh
    supabase secrets set --env-file ./supabase/.env.local PAYOUT_URL=https://paypal.me/yourhandle
    ```
@@ -158,7 +158,7 @@ Clicking **Reject** keeps the app locked.
 
 ## Card payments with Surfboard Payments
 
-The **Sell** tab can take card payments through [Surfboard Payments](https://www.surfboardpayments.com) instead of the manual payout link. This is the *Sell* tab only β€” the Pro upgrade paywall still uses the manual flow above.
+The **Sell** tab can take card payments through [Surfboard Payments](https://www.surfboardpayments.com) instead of the manual payout link. This is the *Sell* tab only — the Pro upgrade paywall still uses the manual flow above.
 
 Two Edge Functions do the work:
 
@@ -167,15 +167,15 @@ Two Edge Functions do the work:
 | `surfboard-checkout` | Creates the order against Surfboard's hosted payment page and returns a checkout link |
 | `surfboard-webhook` | Receives signed order events and settles the order server-side |
 
-Flow: the app POSTs its cart to `surfboard-checkout`, which prices it **from the `inventory` table** (the client only sends barcodes and quantities, so a tampered total cannot be charged) and calls `POST /orders` against the store's `PaymentPage` terminal. The response carries a `paymentPageLink`, which the app opens. The customer pays on Surfboard's own page β€” **no card data ever reaches this codebase**. They are redirected back to `ScanPluse://payment?orderId=...`, where the app reads what the server already settled.
+Flow: the app POSTs its cart to `surfboard-checkout`, which prices it **from the `inventory` table** (the client only sends barcodes and quantities, so a tampered total cannot be charged) and calls `POST /orders` against the store's `PaymentPage` terminal. The response carries a `paymentPageLink`, which the app opens. The customer pays on Surfboard's own page — **no card data ever reaches this codebase**. They are redirected back to `ScanPluse://payment?orderId=...`, where the app reads what the server already settled.
 
-**The app never activates its own order.** The `order.paymentcompleted` webhook β€” verified with HMAC-SHA512 against `SURFBOARD_WEBHOOK_SECRET` before the body is parsed β€” is what flips the row to `paid`. Returning from the browser only proves the customer left the page, which is why `App.js` polls the row rather than unlocking on the deep link.
+**The app never activates its own order.** The `order.paymentcompleted` webhook — verified with HMAC-SHA512 against `SURFBOARD_WEBHOOK_SECRET` before the body is parsed — is what flips the row to `paid`. Returning from the browser only proves the customer left the page, which is why `App.js` polls the row rather than unlocking on the deep link.
 
 Until the Surfboard secrets are set, `surfboard-checkout` returns `503 not_configured` and the app offers the manual payment link instead, so the Sell tab keeps working either way.
 
 ### Setup
 
-1. Create a developer account and a merchant at the [Developer Portal](https://developers.surfboardpayments.com), then complete KYB. Start in **Demo** β€” only test cards work there, and a real card in Demo is auto-voided after 30 minutes.
+1. Create a developer account and a merchant at the [Developer Portal](https://developers.surfboardpayments.com), then complete KYB. Start in **Demo** — only test cards work there, and a real card in Demo is auto-voided after 30 minutes.
 2. Create an **online store** with an `onlineInfo` block (webshop URL, terms, privacy policy) and verify the domains by publishing the returned TXT records. Domain verification is what unlocks online terminal types.
 3. Copy the `PaymentPage` terminal id from the store's terminal list:
    ```sh
@@ -197,7 +197,7 @@ Until the Surfboard secrets are set, `surfboard-checkout` returns `503 not_confi
      SURFBOARD_PAYMENT_PAGE_TERMINAL_ID=... \
      SURFBOARD_WEBHOOK_SECRET=...
    ```
-   `SURFBOARD_API_URL` is issued per account in the console and **differs between Demo and Live** β€” there is no host to copy out of the docs.
+   `SURFBOARD_API_URL` is issued per account in the console and **differs between Demo and Live** — there is no host to copy out of the docs.
 5. In the console, add a webhook pointing at
    `https://<project-ref>.supabase.co/functions/v1/surfboard-webhook`, subscribed to
    `order.paymentcompleted`, `order.paymentfailed` and `order.paymentcancelled`. Save the secret it shows once into `SURFBOARD_WEBHOOK_SECRET`, then use **Test webhooks** to confirm the endpoint answers.
@@ -213,11 +213,11 @@ Until the Surfboard secrets are set, `surfboard-checkout` returns `503 not_confi
 | `SURFBOARD_PAYMENT_PAGE_VALID_FOR` | `2h` | Link lifetime (`15m`, `2h`, `3d`). Keep it short so a stale link cannot be paid after the order is gone. |
 | `SURFBOARD_PAYMENT_METHOD` | `CARD` | |
 
-> **Currency mismatch to be aware of:** the Sell cart is displayed with `$` in `App.js`, while the Pro plans and the default here are EUR. Set `SURFBOARD_CURRENCY` to match whichever you actually bill in β€” Surfboard charges the currency you send, and the amount is read straight from `inventory.price` without conversion.
+> **Currency mismatch to be aware of:** the Sell cart is displayed with `$` in `App.js`, while the Pro plans and the default here are EUR. Set `SURFBOARD_CURRENCY` to match whichever you actually bill in — Surfboard charges the currency you send, and the amount is read straight from `inventory.price` without conversion.
 
 ## About telemetry
 
-The `supabase/functions/telemetry` Edge Function emails you anonymous **crash reports** and a **daily usage digest** (platform, app version, item/unit counts, Pro status). The app scrubs emails and phone-like numbers before sending and never includes your identity β€” it's purely diagnostic, and failures are silently ignored so it can never break the app.
+The `supabase/functions/telemetry` Edge Function emails you anonymous **crash reports** and a **daily usage digest** (platform, app version, item/unit counts, Pro status). The app scrubs emails and phone-like numbers before sending and never includes your identity — it's purely diagnostic, and failures are silently ignored so it can never break the app.
 
 ### Setup
 
@@ -225,24 +225,24 @@ The `supabase/functions/telemetry` Edge Function emails you anonymous **crash re
 supabase functions deploy telemetry
 ```
 
-It reuses the same secrets as the payment emails β€” `RESEND_API_KEY` and `MERCHANT_EMAIL`. If they aren't set, the function returns 200 and silently does nothing.
+It reuses the same secrets as the payment emails — `RESEND_API_KEY` and `MERCHANT_EMAIL`. If they aren't set, the function returns 200 and silently does nothing.
 
 ## About push notifications (ntfy)
 
-Every merchant notification (subscription request with **Approve**/**Reject** buttons, approval confirmation with a **Revoke** button, and revoke/reject confirmations) is also pushed to your phone as a **ntfy** notification β€” in addition to email β€” so you never miss a request.
+Every merchant notification (subscription request with **Approve**/**Reject** buttons, approval confirmation with a **Revoke** button, and revoke/reject confirmations) is also pushed to your phone as a **ntfy** notification — in addition to email — so you never miss a request.
 
 [ntfy](https://ntfy.sh) is a free, open-source push-notification service: no accounts, no bots, no approval. The server simply publishes to a private topic you subscribe to on your phone.
 
-> Viber bots are no longer free (β‚¬115/month since 2024), which is why notifications use ntfy instead. Wording/config is easy to swap.
+> Viber bots are no longer free (€115/month since 2024), which is why notifications use ntfy instead. Wording/config is easy to swap.
 
 ### Setup
 
 1. Install the **ntfy** app on your phone ([Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy) / [iOS](https://apps.apple.com/app/ntfy/id1625396347)).
-2. Open it, tap **+** and subscribe to a private topic β€” pick something random you'll keep secret, e.g.:
+2. Open it, tap **+** and subscribe to a private topic — pick something random you'll keep secret, e.g.:
    ```
    https://ntfy.sh/ScanPluse-k8x3mQ9zWvL4tH2
    ```
-   Keep the machine name after `/` β€” that's your topic.
+   Keep the machine name after `/` — that's your topic.
 3. Set the topic as a secret:
    ```sh
    supabase secrets set NTFY_TOPIC=ScanPluse-k8x3mQ9zWvL4tH2
@@ -262,9 +262,9 @@ The notification should appear on your phone instantly.
 
 ### Options
 
-- `NTFY_URL` β€” set to your own self-hosted ntfy server if you use one (defaults to `https://ntfy.sh`).
-- `NTFY_USER` / `NTFY_PASS` β€” HTTP basic auth, for self-hosted servers that require it.
-- ntfy topics are public to anyone who knows the name, so keep the topic secret β€” the safe default is a long random string.
+- `NTFY_URL` — set to your own self-hosted ntfy server if you use one (defaults to `https://ntfy.sh`).
+- `NTFY_USER` / `NTFY_PASS` — HTTP basic auth, for self-hosted servers that require it.
+- ntfy topics are public to anyone who knows the name, so keep the topic secret — the safe default is a long random string.
 
 ## PWA push notifications (ScanPluse app alerts)
 
