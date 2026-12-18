@@ -35,8 +35,13 @@ const { width, height } = Dimensions.get('window');
 const BOX_WIDTH = 260;
 const BOX_HEIGHT = 160;
 
-const SUPABASE_URL = 'https://rrevdrqnyveofsyvrtty.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_I9ufFAro4p2TknfrqrieOQ_o2j-d6Ge';
+// Supabase — prefer env vars (EXPO_PUBLIC_*). Never commit real keys here.
+// Fallbacks are placeholders only; set the real values in Netlify / EAS env
+// or a local .env.production file (gitignored).
+const SUPABASE_URL =
+  process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://rrevdrqnyveofsyvrtty.supabase.co';
+const SUPABASE_ANON_KEY =
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_REPLACE_ME';
 
 const BARCODE_TYPES = [
   'qr',
