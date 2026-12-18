@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scanpluse-v3';
+const CACHE_NAME = 'scanpluse-v4';
 const CORE_ASSETS = ['/', '/index.html', '/landing.html', '/manifest.json', '/logo192.png', '/logo512.png', '/logo512-maskable.png', '/apple-touch-icon.png', '/favicon.ico', '/favicon.png'];
 
 self.addEventListener('install', function (event) {
