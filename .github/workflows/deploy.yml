@@ -20,6 +20,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # Needed so a re-run can delete the artifact left behind by the previous attempt.
+  actions: write
 
 # One deploy at a time; a newer push replaces a queued one.
 concurrency:
@@ -38,6 +40,30 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
+
+      # "Re-run failed jobs" uploads a second artifact with the same name, which
+      # makes deploy-pages fail with "Multiple artifacts named github-pages were
+      # unexpectedly found". Clear any leftover artifact from an earlier attempt.
+      - name: Remove stale Pages artifacts
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.runId,
+              per_page: 100,
+            });
+            const stale = data.artifacts.filter((a) => a.name === 'github-pages' && !a.expired);
+            for (const artifact of stale) {
+              core.info(`Deleting stale artifact ${artifact.id} (${artifact.name})`);
+              await github.rest.actions.deleteArtifact({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                artifact_id: artifact.id,
+              });
+            }
+            core.info(stale.length ? `Deleted ${stale.length} artifact(s)` : 'No stale artifacts');
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
