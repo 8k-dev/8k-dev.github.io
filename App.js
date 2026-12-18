@@ -75,7 +75,44 @@ export default function App() {
   const [permission, requestPermission] = useCameraPermissions();
 
   const [cameraError, setCameraError] = useState(null);
-  const handleCameraReady = () => setCameraError(null);
+
+  // Ask the webcam for the highest resolution the device supports.
+  // `ideal` keeps it a preference: the browser picks its max supported size
+  // (often 1080p or 4K) instead of the default ~640×480, which makes small
+  // barcodes far easier to decode. Never throws — if anything fails we keep
+  // whatever stream the browser already gave us.
+  const boostWebCameraResolution = () => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    try {
+      const video = Array.from(document.querySelectorAll('video')).find((v) => v.srcObject);
+      const track = video?.srcObject?.getVideoTracks?.()[0];
+      if (!track || typeof track.applyConstraints !== 'function') return;
+
+      let widthIdeal = 3840;   // 4K cap
+      let heightIdeal = 2160;
+      let frameRateIdeal = 60;
+      if (typeof track.getCapabilities === 'function') {
+        const caps = track.getCapabilities();
+        if (caps.width && typeof caps.width.max === 'number') widthIdeal = Math.min(caps.width.max, widthIdeal);
+        if (caps.height && typeof caps.height.max === 'number') heightIdeal = Math.min(caps.height.max, heightIdeal);
+        if (caps.frameRate && typeof caps.frameRate.max === 'number') frameRateIdeal = Math.min(caps.frameRate.max, frameRateIdeal);
+      }
+
+      track.applyConstraints({
+        width: { ideal: widthIdeal },
+        height: { ideal: heightIdeal },
+        frameRate: { ideal: frameRateIdeal },
+      }).catch(() => {});
+    } catch {
+      // Resolution is a nice-to-have; never break the camera over it.
+    }
+  };
+
+  const handleCameraReady = () => {
+    setCameraError(null);
+    boostWebCameraResolution();
+  };
+
   const handleCameraError = (err) => {
     setCameraError(err?.message || 'Camera failed to start');
   };
