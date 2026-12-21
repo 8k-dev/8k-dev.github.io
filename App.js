@@ -35,13 +35,34 @@ const { width, height } = Dimensions.get('window');
 const BOX_WIDTH = 260;
 const BOX_HEIGHT = 160;
 
-// Supabase — prefer env vars (EXPO_PUBLIC_*). Never commit real keys here.
-// Fallbacks are placeholders only; set the real values in Netlify / EAS env
-// or a local .env.production file (gitignored).
-const SUPABASE_URL =
-  process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://rrevdrqnyveofsyvrtty.supabase.co';
-const SUPABASE_ANON_KEY =
-  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_REPLACE_ME';
+// Supabase — configured from environment variables only (EXPO_PUBLIC_*).
+// No project URL or key is stored in the source code. Set the real values in
+// your build environment (Netlify / EAS) or a local, gitignored .env file.
+const SUPABASE_URL = (process.env.EXPO_PUBLIC_SUPABASE_URL || '').trim();
+const SUPABASE_ANON_KEY = (process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '').trim();
+
+const isPlaceholder = (value) =>
+  !value ||
+  value.includes('REPLACE') ||
+  value.includes('YOUR_PROJECT_REF') ||
+  value.includes('your-project');
+
+const SUPABASE_CONFIGURED =
+  /^https?:\/\//i.test(SUPABASE_URL) &&
+  !isPlaceholder(SUPABASE_URL) &&
+  !isPlaceholder(SUPABASE_ANON_KEY);
+
+// Missing configuration must not crash the app on load (createClient throws on
+// an empty URL). The root component renders a setup notice instead.
+const supabase = SUPABASE_CONFIGURED
+  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        storage: AsyncStorage,
+        persistSession: true,
+        autoRefreshToken: true,
+      },
+    })
+  : null;
 
 const BARCODE_TYPES = [
   'qr',
@@ -307,17 +328,19 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (!supabase) return;
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
     });
-    supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
     });
+    return () => subscription?.unsubscribe?.();
   }, []);
 
   useEffect(() => {
     const loadProStatus = async () => {
-      if (session?.user) {
+      if (session?.user && supabase) {
         const { data } = await supabase
           .from('subscriptions')
           .select('*')
@@ -345,6 +368,12 @@ export default function App() {
 
   const handleAuthSubmit = async () => {
     if (!email || !password) return Alert.alert('Error', 'Please fill in all input boxes.');
+    if (!supabase) {
+      return Alert.alert(
+        'Not configured',
+        'Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY, then rebuild the app.'
+      );
+    }
 
     if (isSignUpMode) {
       const { error } = await supabase.auth.signUp({ email, password });
@@ -580,6 +609,20 @@ export default function App() {
           (curr.quantity || 0) > (prev.quantity || 0) ? curr : prev
         )
       : null;
+
+  if (!SUPABASE_CONFIGURED) {
+    return (
+      <View style={styles.authContainer}>
+        <Text style={styles.authTitle}>⚡ ScanPulse Mobile</Text>
+        <Text style={styles.authSubtitle}>App not configured</Text>
+        <Text style={styles.configHint}>
+          This build has no backend settings. Set EXPO_PUBLIC_SUPABASE_URL and
+          EXPO_PUBLIC_SUPABASE_ANON_KEY in your build environment (or a local .env
+          file) and rebuild the app.
+        </Text>
+      </View>
+    );
+  }
 
   if (!session) {
     return (
@@ -1141,6 +1184,7 @@ const styles = StyleSheet.create({
   },
   authTitle: { fontSize: 26, fontWeight: '900', color: '#fff', marginBottom: 6 },
   authSubtitle: { fontSize: 13, color: '#8e8e93', marginBottom: 24, textAlign: 'center' },
+  configHint: { fontSize: 13, color: '#8e8e93', textAlign: 'center', lineHeight: 19, paddingHorizontal: 24 },
   authInput: {
     width: '100%',
     height: 48,

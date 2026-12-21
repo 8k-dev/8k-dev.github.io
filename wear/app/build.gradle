@@ -3,6 +3,19 @@ plugins {
     id 'org.jetbrains.kotlin.plugin.compose'
 }
 
+// Supabase config comes from wear/local.properties (gitignored) or env vars:
+//   SUPABASE_URL=https://<project-ref>.supabase.co
+//   SUPABASE_ANON_KEY=<publishable/anon key>
+// No URL or key is stored in the source tree; missing values build an
+// unconfigured app instead of leaking real ones.
+def supabaseProps = new Properties()
+def supabasePropsFile = rootProject.file('local.properties')
+if (supabasePropsFile.exists()) {
+    supabasePropsFile.withInputStream { supabaseProps.load(it) }
+}
+def supabaseUrl = supabaseProps.getProperty('SUPABASE_URL') ?: System.getenv('SUPABASE_URL') ?: ''
+def supabaseAnonKey = supabaseProps.getProperty('SUPABASE_ANON_KEY') ?: System.getenv('SUPABASE_ANON_KEY') ?: ''
+
 android {
     namespace 'com.scanpluse.wear'
     compileSdk 37
@@ -13,6 +26,8 @@ android {
         targetSdk 36
         versionCode 3
         versionName '1.2.0'
+        buildConfigField 'String', 'SUPABASE_URL', "\"${supabaseUrl}\""
+        buildConfigField 'String', 'SUPABASE_ANON_KEY', "\"${supabaseAnonKey}\""
     }
 
     signingConfigs {
@@ -43,6 +58,7 @@ android {
 
     buildFeatures {
         compose true
+        buildConfig true
     }
 }
 

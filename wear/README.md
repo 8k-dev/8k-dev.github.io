@@ -37,6 +37,20 @@ Run in the Supabase project `rrevdrqnyveofsyvrtty`:
    (push to `main` deploys the web app; rebuild the phone APK for the native
    app).
 
+## Build configuration (no keys in source)
+
+The watch app reads its Supabase URL and publishable key from
+`wear/local.properties` (gitignored) or environment variables at build time:
+
+```properties
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_KEY
+```
+
+Then build as usual (e.g. `cd wear && ./gradlew :app:assembleRelease`). Missing
+values build an app that cannot reach Supabase rather than shipping hardcoded
+ones.
+
 ## What the watch app does
 
 - **Code sign-in screen** — 6 code slots + numeric keypad + Sign in. Nothing is

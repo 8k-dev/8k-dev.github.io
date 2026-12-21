@@ -1,5 +1,6 @@
 package com.scanpluse.wear.data
 
+import com.scanpluse.wear.BuildConfig
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -7,12 +8,13 @@ import java.net.URL
 import java.net.URLEncoder
 
 /**
- * Public Supabase configuration, shared with the phone app (see App.js).
+ * Public Supabase configuration, injected at build time from
+ * wear/local.properties or environment variables (see app/build.gradle).
  * Only the publishable/anon key is used; every table is protected by RLS.
  */
 object SupabaseConfig {
-    const val URL = "https://rrevdrqnyveofsyvrtty.supabase.co"
-    const val ANON_KEY = "sb_publishable_I9ufFAro4p2TknfrqrieOQ_o2j-d6Ge"
+    val URL: String = BuildConfig.SUPABASE_URL
+    val ANON_KEY: String = BuildConfig.SUPABASE_ANON_KEY
 }
 
 open class SupabaseException(message: String) : Exception(message)
