@@ -86,14 +86,6 @@ const MONTHLY_PAYMENT_LINK = 'https://your-monthly-payment-link.com';
 // Replace this with your real payment link (e.g. a Ko-fi page or PayPal.Me link)
 const SELL_PAYMENT_LINK = 'https://your-sell-payment-link.com';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: {
-    storage: AsyncStorage,
-    persistSession: true,
-    autoRefreshToken: true,
-  },
-});
-
 export default function App() {
   const [session, setSession] = useState(null);
   const [activeTab, setActiveTab] = useState('scanner');
