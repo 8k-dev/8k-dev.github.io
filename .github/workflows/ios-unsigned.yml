@@ -49,7 +49,14 @@ jobs:
         run: |
           set -euo pipefail
           WORKSPACE="$(ls -d ios/*.xcworkspace | head -n 1)"
-          SCHEME="$(xcodebuild -workspace "$WORKSPACE" -list -json | python3 -c "import json,sys; print(json.load(sys.stdin)['workspace']['schemes'][0])")"
+          # The workspace lists Pods targets (ReactNativeDependencies, ...) as
+          # schemes too, so take the app's own shared scheme, not schemes[0].
+          SCHEME=""
+          for f in ios/*.xcodeproj/xcshareddata/xcschemes/*.xcscheme; do
+            SCHEME="$(basename "$f" .xcscheme)"
+            break
+          done
+          test -n "$SCHEME"
           echo "Building scheme '$SCHEME' from $WORKSPACE"
           xcodebuild \
             -workspace "$WORKSPACE" \
@@ -62,6 +69,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
           APP_PATH="$(find "$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -n 1)"
+          echo "APP_PATH=$APP_PATH"
           test -n "$APP_PATH"
           rm -rf Payload SupersellScanner-unsigned.ipa
           mkdir -p Payload
